@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cherry's Story · チェリーの物語</title>
-<meta name="description" content="Cherry's story — happy birthday, Cherry! お誕生日おめでとう！">
-<meta property="og:title" content="Cherry's Story · チェリーの物語"><meta property="og:image" content="poster.jpg"><meta property="og:type" content="video.other">
+<meta name="description" content="Cherry's Story">
+<meta property="og:title" content="Cherry's Story · チェリーの物語"><meta property="og:type" content="video.other">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -26,15 +26,19 @@ footer{position:relative;text-align:center;color:#8f87c0;font-size:13px;padding:
 <main>
  <h1><b>Cherry</b>'s Story</h1>
  <p class="jp">チェリーの物語</p>
- <div class="player"><video controls playsinline preload="metadata" poster="poster.jpg">
+ <div class="player"><video id="v" controls autoplay playsinline preload="auto">
   <source src="cherry-historia-completa.mp4" type="video/mp4">
   Your browser cannot play this video. <a href="cherry-historia-completa.mp4">Download it here.</a>
  </video></div>
- <div class="wish">
+ <div class="wish" id="wish" hidden>
   <p class="big">お誕生日おめでとう、<span>Cherry (Chisa)</span>！</p>
   <p>Happy birthday, Cherry! From 21 subscribers to 43,200 — and this is only the beginning.</p>
   <span class="date">2027 · 1 · 18</span>
  </div>
 </main>
 <footer>♥ Made with love for Cherry</footer>
+<script>
+// Nada de spoilers: la felicitacion solo aparece cuando termina el video
+document.getElementById('v').addEventListener('ended',()=>{document.getElementById('wish').hidden=false;});
+</script>
 </body></html>
